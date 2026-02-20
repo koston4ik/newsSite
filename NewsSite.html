@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>NewNews</title>
+
+	<style>
+        body {
+            color: red;
+        }
+
+        .header {
+            text-align: center;
+        }
+
+        .header__popular {
+            color: indianred;
+            text-align: center;
+        }
+
+        .grid {
+            width: 25%;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            grid-gap: 10px;
+        }
+
+        .header__last {
+            color: indianred;
+            text-align: center;
+        }
+
+        .flex {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .fix {
+            position: fixed;
+            right: 0;
+            top: 0;
+        }
+
+        .fix__btn {
+            position: absolute;
+            left: 0;
+            bottom: 0;
+        }
+
+        .card {
+            box-shadow: 0 0 5px gray;
+            display: inline-block;
+            border-radius: 20px;
+            padding: 10px;
+            color: #333333;
+        }
+
+        .card__btn {
+            text-align: right;
+        }
+
+        .card--full {
+            flex: 1;
+            color: dodgerblue;
+        }
+
+        .card__title {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .card__time {
+            font-size: 18px;	
+            color: #666666;
+            margin-bottom: 6px;
+        }
+
+        .card__year {
+            font-weight: 600;
+        }
+
+        .card__content {
+            font-size: 30px;
+        }
+	</style>
+</head>
+<body>
+    <header class="header">
+        <h1>Новости!</h1>
+    </header>
+
+    <div class="header__popular">
+        <h2>Популярные новости</h2>
+    </div>
+
+    <div data-container="1" class="grid">
+        <div class="card">
+            <div class="card__btn"><button>х</button></div>
+            <div class="card__title">Заголовок</div>
+            <div class="card__time">15 Февраля <span class="card__year">2026</span></div>
+            <div class="card__content">Текст</div>
+        </div>
+
+        <div class="card">
+            <div class="card__btn"><button>х</button></div>
+            <div class="card__title">Заголовок</div>
+            <div class="card__time">11 Января <span class="card__year">2026</span></div>
+            <div class="card__content">Текст</div>
+        </div>
+
+        <div class="card">
+            <div class="card__btn"><button>х</button></div>
+            <div class="card__title">Заголовок</div>
+            <div class="card__time">31 Декабря <span class="card__year">2025</span></div>
+            <div class="card__content">Текст</div>
+        </div>
+
+        <div class="card">
+            <div class="card__btn"><button>х</button></div>
+            <div class="card__title">Заголовок</div>
+            <div class="card__time">19 Февраля <span class="card__year">2026</span></div>
+            <div class="card__content">Текст</div>
+        </div>
+
+        <div class="card">
+            <div class="card__btn"><button>х</button></div>
+            <div class="card__title">Заголовок</div>
+            <div class="card__time">2 Января <span class="card__year">2026</span></div>
+            <div class="card__content">Текст</div>
+        </div>
+
+        <div class="card">
+            <div class="card__btn"><button>х</button></div>
+            <div class="card__title">Заголовок</div>
+            <div class="card__time">9 Февраля <span class="card__year">2026</span></div>
+            <div class="card__content">Текст</div>
+        </div>
+
+        <div class="card">
+            <div class="card__btn"><button>х</button></div>
+            <div class="card__title">Заголовок</div>
+            <div class="card__time">9 Февраля <span class="card__year">2026</span></div>
+            <div class="card__content">Текст</div>
+        </div>
+
+        <button data-action="add" data-target="1"> Добавить</button>
+    </div>
+
+    <div class="header__last">
+        <h2>Последние новости</h2>
+    </div>
+
+    <div data-container="2" class="flex">
+        <div class="card card--full">
+            <div class="card__btn"><button>х</button></div>
+            <div class="card__title">Заголовок</div>
+            <div class="card__time">19 Февраля <span class="card__year">2026</span></div>
+            <div class="card__content">Текст</div>
+        </div>
+
+        <div class="card">
+            <div class="card__btn"><button>х</button></div>
+            <div class="card__title">Заголовок</div>
+            <div class="card__time">20 Февраля <span class="card__year">2026</span></div>
+            <div class="card__content">Текст</div>
+        </div>
+
+        <div class="card">
+            <div class="card__btn"><button>х</button></div>
+            <div class="card__title">Заголовок</div>
+            <div class="card__time">21 Февраля <span class="card__year">2026</span></div>
+            <div class="card__content">Текст</div>
+        </div>
+
+        <button data-action="add" data-target="2"> Добавить</button>
+    </div>
+
+    <div class="fix">
+        <div class="card">
+            <div class="card__title">Здесь могла быть</div>
+            <div class="card__content">ваша реклама</div>
+            <br />
+        </div>
+
+        <div class="fix__btn">
+            <button>Cкачать</button>
+        </div>
+    </div>
+
+    <footer>
+        <a href="/123">Скоро здесь что-то будет...</a>
+    </footer>
+
+    <script>
+        const btns = document.querySelectorAll('[data-action]')
+        const containers = document.querySelectorAll('[data-container]')
+        btns.forEach((i, index) => {
+            i.addEventListener('click', () => {
+                const conNum = i.dataset['target']
+                const con = Array.from(containers).find(j => j.dataset["container"] === conNum)
+                const el = document.createElement('div')
+                el.innerHTML = '<div class="card">' +
+                    '   <div class="card__btn"><button>х</button></div>' +
+                    '   <div class="card__title">Заголовок</div>' +
+                    '   <div class="card__time">21 Февраля <span class="card__year">2026</span></div>' +
+                    '   <div class="card__content">Текст</div>' +
+                    '   </div>'
+                con.insertBefore(el, i)
+            })
+        })
+        document.body.addEventListener('click', function (event) {
+            const btn = event.target.closest('button');
+            if (btn && btn.textContent.trim() === 'х') {
+                const card = btn.closest('.card');
+                if (card) {
+                    card.remove();
+                }
+            }
+        })
+    </script>
+</body>
+</html>
